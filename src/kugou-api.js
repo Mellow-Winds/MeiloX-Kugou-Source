@@ -305,7 +305,8 @@ function confirmedStream(assets, hash, ext, size, urls, requireSize = false) {
     !/\/(?:trial|preview|part)\//i.test(candidate.split('?')[0]) &&
     candidate.split('?')[0].toLowerCase().endsWith('.' + ext));
   if (!uri) return null;
-  const stream = { uri, mimeType: formats[ext], quality: levels[asset.quality], contentId: asset.hash, cachePolicy: 'NO_STORE' };
+  // Full recordings are cacheable by the host; download and local storage stay host-owned.
+  const stream = { uri, mimeType: formats[ext], quality: levels[asset.quality], contentId: asset.hash, cachePolicy: 'ALLOW' };
   if (length > 0) stream.contentLength = length;
   return stream;
 }

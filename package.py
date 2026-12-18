@@ -8,8 +8,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parent
 subprocess.run(["node", "build.mjs"], cwd=root, check=True)
-manifest = json.loads((root / "manifest.json").read_text())
-assert manifest["version"] == json.loads((root / "package.json").read_text())["version"]
+manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+assert manifest["version"] == json.loads((root / "package.json").read_text(encoding="utf-8"))["version"]
 files = {}
 for name in ("manifest.json", "index.js", "LICENSE", "NOTICE"):
     data = (root / name).read_bytes()

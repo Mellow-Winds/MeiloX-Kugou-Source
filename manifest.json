@@ -3,10 +3,10 @@
   "providerId": "kugou",
   "name": "酷狗概念版",
   "author": "MeiloX contributors",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "apiVersion": 2,
   "entry": "index.js",
-  "description": "浏览酷狗推荐、艺人、专辑和歌单，按本人酷狗概念版账号的权益播放。",
+  "description": "浏览酷狗推荐、艺人、专辑和歌单，按本人酷狗概念版账号的权益播放；下载与本地数据由 MeiloX 宿主保留。",
   "capabilities": [
     "links.resolve", "catalog.search", "catalog.track", "catalog.tracks", "lyrics.get",
     "playback.qualities", "playback.resolve", "account.get", "feature.invoke",

@@ -41,6 +41,7 @@ async function openItem(item) {
 async function audioHeader(trackId, quality) {
   const audio = await run('playback.resolve', { trackId, quality });
   assert.equal(audio.quality, quality);
+  assert.equal(audio.cachePolicy, 'ALLOW');
   assert.match(audio.uri, /^https:\/\/webfs(?:\.[a-z0-9-]+)?\.kugou\.com\//i);
   const response = await fetch(audio.uri, {
     headers: { Range: 'bytes=0-1023' }, redirect: 'error', signal: AbortSignal.timeout(12000),

@@ -290,7 +290,11 @@ test('guest playback reports the matched full recording and refuses previews and
   const result = reply(name, first, ok([item]));
   assert.equal(result.uri, url);
   assert.equal(result.quality, 'standard');
-  assert.equal(result.cachePolicy, 'NO_STORE');
+  assert.equal(result.cachePolicy, 'ALLOW');
+  assert.equal(result.contentId, hash);
+  assert.equal(result.contentLength, 12000);
+  assert.equal(result.mimeType, 'audio/mpeg');
+  assert.equal(result.headers, undefined);
   const part = { ...item, status: 0, privilege: 10, pay_type: 3, fail_process: 12, info: { ...info, tracker_type: 'part' } };
   assert.equal(reply(name, first, ok([part])).error, 'AUTH_REQUIRED');
   assert.equal(reply(name, first, ok([{ ...part, hash: '9'.repeat(32) }])).error, 'UNAVAILABLE');
@@ -342,7 +346,12 @@ test('account playback verifies grants and labels the actual asset when the trac
   assert.equal(new URL(third.request.url).searchParams.get('quality'), '320');
   const url = 'https://webfs.kugou.com/v3/' + hash + '/yp/full/ap3116_qu320_test.mp3';
   const response = { status: 1, priv_status: 1, url: [url], extName: 'mp3', fileSize: 12000, hash };
-  assert.equal(reply(name, third, response, configured).result.quality, 'standard');
+  const standardStream = reply(name, third, response, configured).result;
+  assert.equal(standardStream.quality, 'standard');
+  assert.equal(standardStream.cachePolicy, 'ALLOW');
+  assert.equal(standardStream.contentId, hash);
+  assert.equal(standardStream.contentLength, 12000);
+  assert.equal(standardStream.mimeType, 'audio/mpeg');
   assert.equal(reply(name, third, { ...response, hash: highHash, fileSize: 33000 }, configured).result.quality, 'exhigh');
   const ogg = { ...response, extName: 'ogg', hash: oggHash, fileSize: 31000, url: [url.replace('.mp3', '.ogg')] };
   assert.equal(reply(name, third, ogg, configured).result.quality, 'exhigh');
